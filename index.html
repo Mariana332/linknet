@@ -136,6 +136,11 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--mut);fon
 .steps3 h3{font-size:22px;margin:12px 0 10px}
 .steps3 p{color:var(--mut);font-size:15px}
 .micro{margin-top:18px;font-size:14px;color:var(--mut)}
+.fstat{margin-top:18px;padding:16px 18px;border-radius:12px;font-size:16px;line-height:1.5;border:1px solid var(--line)}
+.fstat.wait{opacity:.85}
+.fstat.ok{background:rgba(46,158,91,.12);border-color:rgba(46,158,91,.5)}
+.fstat.warn{background:rgba(253,101,22,.1);border-color:rgba(253,101,22,.5)}
+.fstat .fwa{display:flex;justify-content:center;margin-top:12px;width:100%;box-sizing:border-box}
 select{font:inherit;color:var(--tx);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:13px 14px;width:100%}
 @media (max-width:900px){.obj,.steps3{grid-template-columns:1fr}}
 @media (max-width:900px){.tbl{display:block;overflow:visible;border:0;background:none;border-radius:0}.tbl thead{display:none}.tbl tbody{display:block}.tbl tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;padding:4px 0 6px;overflow:hidden}.tbl td{display:block;border:0;padding:8px 18px;white-space:normal}.tbl td:first-child{color:var(--ort);padding-top:14px;font-size:17px}.tbl td[data-l]::before{content:attr(data-l);display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:2px;font-weight:600}.tbl td.hl{background:rgba(253,101,22,.12)}}
@@ -333,7 +338,7 @@ footer{background:#171514;border-top:1px solid rgba(249,249,249,.08)}
 <div class="row"><label>Quantas O.S. por mês, em média?<input name="os" inputmode="numeric" maxlength="7" pattern="[0-9.]{0,7}" title="Digite só números" placeholder="Ex.: 120"></label><label>Qual o maior gargalo hoje?<select name="g"><option value="">Selecione</option><option>Fila de instalação</option><option>Retrabalho</option><option>Madrugada</option><option>Custo de equipe</option></select></label></div>
 <label>Mensagem<textarea name="m" maxlength="600"></textarea></label>
 <button class="btn p" type="submit">Quero agendar o diagnóstico</button>
-<p class="micro" id="fs" role="status" aria-live="polite"></p>
+<div id="fs" role="status" aria-live="polite"></div>
 <p class="micro">A gente retorna pelo WhatsApp ou e-mail para marcar a reunião. Seus dados são usados só para esse contato. Veja a <a href="privacidade.html" style="text-decoration:underline">Política de Privacidade</a>.</p>
 </form></div></section>
 </main>
@@ -351,7 +356,20 @@ document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay
 
 if(matchMedia('(hover:hover)').matches){document.querySelectorAll('.card').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+x*10+'deg) rotateX('+-y*10+'deg) translateZ(8px)'});c.addEventListener('mouseleave',function(){c.style.transform=''})})}
 var F=document.getElementById('f'),S=document.getElementById('fs'),B=F.querySelector('button');
-F.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(F);var body={_subject:'Novo contato pelo site — '+(d.get('n')||''),_template:'table',_captcha:'false',Nome:d.get('n'),Telefone:d.get('t'),Provedor:d.get('p'),Cidade:d.get('c'),'O.S. por mês':d.get('os'),'Maior gargalo':d.get('g'),Mensagem:d.get('m')};B.disabled=true;S.style.color='';S.textContent='Enviando...';fetch('https://formsubmit.co/ajax/'+EM,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0})}).then(function(){F.reset();S.style.color='#2e9e5b';S.textContent='Recebemos seu contato! Em breve a gente retorna.'}).catch(function(){S.style.color='#d9534f';S.textContent='Não foi possível enviar agora. Tente de novo ou escreva para '+EM+'.'}).then(function(){B.disabled=false})});
+var WA="553499326257"; // WhatsApp de reserva, se o e-mail não confirmar
+function waLink(d){return 'https://wa.me/'+WA+'?text='+encodeURIComponent('Olá, vim pelo site da Link Telecom e gostaria de agendar uma reunião de diagnóstico.\nNome: '+d.get('n')+'\nTelefone: '+d.get('t')+'\nProvedor: '+d.get('p')+'\nCidade: '+d.get('c')+'\nO.S. por mês: '+d.get('os')+'\nMaior gargalo: '+d.get('g')+'\nMensagem: '+d.get('m'));}
+function status(kind,html){S.className='fstat '+kind;S.innerHTML=html;S.scrollIntoView({behavior:'smooth',block:'nearest'});}
+F.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(F),wa=waLink(d);
+var body={_subject:'Novo contato pelo site — '+(d.get('n')||''),_template:'table',_captcha:'false',Nome:d.get('n'),Telefone:d.get('t'),Provedor:d.get('p'),Cidade:d.get('c'),'O.S. por mês':d.get('os'),'Maior gargalo':d.get('g'),Mensagem:d.get('m')};
+B.disabled=true;B.textContent='Enviando...';status('wait','Enviando seus dados...');
+var done=false,ac=('AbortController' in window)?new AbortController():null;
+function fin(ok){if(done)return;done=true;clearTimeout(to);if(ac)ac.abort();B.disabled=false;B.textContent='Quero agendar o diagnóstico';
+if(ok){F.reset();status('ok','<b>Recebemos seu contato!</b> Em breve a gente retorna pelo WhatsApp ou e-mail para marcar a reunião.')}
+else status('warn','<b>Falta só um passo:</b> toque no botão abaixo para enviar seus dados direto pelo nosso WhatsApp.<a class="btn p fwa" target="_blank" rel="noopener noreferrer" href="'+wa.replace(/"/g,'&quot;')+'">Enviar pelo WhatsApp</a>')}
+var to=setTimeout(function(){fin(false)},5000);
+fetch('https://formsubmit.co/ajax/'+EM,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),signal:ac?ac.signal:undefined})
+.then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0})})
+.then(function(){fin(true)},function(){fin(false)})});
 })();
 </script>
 </body>
