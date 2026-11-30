@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.calix.com; font-src 'self'; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.calix.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Link Telecom — Operação técnica para provedores</title>
@@ -358,6 +358,7 @@ document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay
 
 if(matchMedia('(hover:hover)').matches){document.querySelectorAll('.card').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+x*10+'deg) rotateX('+-y*10+'deg) translateZ(8px)'});c.addEventListener('mouseleave',function(){c.style.transform=''})})}
 var F=document.getElementById('f'),S=document.getElementById('fs'),B=F.querySelector('button');
+var W3F="faaf587f-f7a9-4258-82b2-5b52bfab6733"; // chave pública do Web3Forms (envia para contato@linktelecom.tec.br)
 var WA="553499326257"; // WhatsApp para quem quiser falar depois de enviar
 function status(kind,html){S.className='fstat '+kind;S.innerHTML=html;S.scrollIntoView({behavior:'smooth',block:'nearest'});}
 F.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(F),nome=(d.get('n')||'').trim();
@@ -371,8 +372,9 @@ else status('err','<b>Não conseguimos enviar agora.</b> Confira sua conexão e 
 var to=setTimeout(function(){fin(false)},25000);
 function viaFormSubmit(){return fetch('https://formsubmit.co/ajax/'+EM,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
 .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0})})}
-fetch('/api/contato',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({n:d.get('n'),t:d.get('t'),p:d.get('p'),c:d.get('c'),os:d.get('os'),g:d.get('g'),m:d.get('m'),website:d.get('website')})})
-.then(function(r){if(r.ok)return;if(r.status===400)throw 0;return viaFormSubmit()},function(){return viaFormSubmit()})
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:W3F,subject:body._subject,from_name:'Site Link Telecom',botcheck:d.get('website')?true:'',Nome:body.Nome,Telefone:body.Telefone,Provedor:body.Provedor,Cidade:body.Cidade,'O.S. por mês':body['O.S. por mês'],'Maior gargalo':body['Maior gargalo'],Mensagem:body.Mensagem})})
+.then(function(r){return r.json().then(function(j){if(!r.ok||j.success!==true)throw 0})})
+.catch(function(){return viaFormSubmit()})
 .then(function(){fin(true)},function(){fin(false)})});
 })();
 </script>
