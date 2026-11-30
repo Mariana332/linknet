@@ -338,6 +338,7 @@ footer{background:#171514;border-top:1px solid rgba(249,249,249,.08)}
 <div class="row"><label>Provedor<input name="p" maxlength="80"></label><label>Cidade<input name="c" maxlength="60"></label></div>
 <div class="row"><label>Quantas O.S. por mês, em média?<input name="os" inputmode="numeric" maxlength="7" pattern="[0-9.]{0,7}" title="Digite só números" placeholder="Ex.: 120"></label><label>Qual o maior gargalo hoje?<select name="g"><option value="">Selecione</option><option>Fila de instalação</option><option>Retrabalho</option><option>Madrugada</option><option>Custo de equipe</option></select></label></div>
 <label>Mensagem<textarea name="m" maxlength="600"></textarea></label>
+<div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Site<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <button class="btn p" type="submit">Quero agendar o diagnóstico</button>
 <div id="fs" role="status" aria-live="polite"></div>
 <p class="micro">A gente retorna pelo WhatsApp ou e-mail para marcar a reunião. Seus dados são usados só para esse contato. Veja a <a href="privacidade.html" style="text-decoration:underline">Política de Privacidade</a>.</p>
@@ -368,8 +369,10 @@ if(ok){F.reset();var wa='https://wa.me/'+WA+'?text='+encodeURIComponent('Olá, s
 status('ok','<b>Pronto! Seus dados foram enviados.</b> A gente retorna em breve para marcar a reunião de diagnóstico.<span class="fwa-t">Quer adiantar a conversa? <a class="fwa" target="_blank" rel="noopener noreferrer" href="'+wa.replace(/"/g,'&quot;')+'">Chamar no WhatsApp</a></span>')}
 else status('err','<b>Não conseguimos enviar agora.</b> Confira sua conexão e toque em “Quero agendar o diagnóstico” de novo. Seus dados continuam preenchidos.')}
 var to=setTimeout(function(){fin(false)},25000);
-fetch('https://formsubmit.co/ajax/'+EM,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
-.then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0})})
+function viaFormSubmit(){return fetch('https://formsubmit.co/ajax/'+EM,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
+.then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0})})}
+fetch('/api/contato',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({n:d.get('n'),t:d.get('t'),p:d.get('p'),c:d.get('c'),os:d.get('os'),g:d.get('g'),m:d.get('m'),website:d.get('website')})})
+.then(function(r){if(r.ok)return;if(r.status===400)throw 0;return viaFormSubmit()},function(){return viaFormSubmit()})
 .then(function(){fin(true)},function(){fin(false)})});
 })();
 </script>

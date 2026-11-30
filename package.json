@@ -1,0 +1,8 @@
+{
+  "name": "linknet",
+  "private": true,
+  "description": "Site da Link Telecom",
+  "dependencies": {
+    "nodemailer": "6.10.1"
+  }
+}
