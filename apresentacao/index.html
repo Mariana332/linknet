@@ -67,20 +67,14 @@ tr.tot td{font-weight:600;background:rgba(253,101,22,.12)}
 .fib-glow{fill:none;stroke:rgba(253,101,22,.22);stroke-width:18;stroke-linecap:round}
 .fib-lit{fill:none;stroke:var(--or);stroke-width:5;stroke-linecap:round}
 .fib-tail{fill:none;stroke:#FFD9BF;stroke-width:4;stroke-linecap:round}
-.st .box{fill:#211E1D;stroke:#3A3634;stroke-width:3;transition:stroke .8s}
-.st .led{fill:#3A3634;transition:fill .5s}
-.st .ln{fill:none;stroke:#3A3634;stroke-width:3;transition:stroke .8s}
-.st .drop{fill:none;stroke:var(--or);stroke-width:4;stroke-linecap:round;stroke-dasharray:520;stroke-dashoffset:520;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)}
+.st .fc{stroke:rgba(255,255,255,.08);stroke-width:1.5;stroke-linejoin:round;transition:stroke .9s}
+.st.on .fc{stroke:rgba(253,101,22,.6)}
 .st .lbl{font:600 22px 'Poppins',Arial,sans-serif;letter-spacing:5px;fill:#8C8682;transition:fill .8s}
-.st .read{font:700 34px 'Poppins',Arial,sans-serif;fill:#5F5A57;transition:fill .8s}
-.st .win{fill:#2A2624;transition:fill 1s}
-.st.on .box,.st.on .ln{stroke:var(--or)}
-.st.on .led{fill:var(--or)}
-.st.on .drop{stroke-dashoffset:0}
 .st.on .lbl{fill:var(--tx)}
-.st.on .read{fill:var(--or)}
-.st.on .win{fill:#FFB27F}
-.st .d2{transition-delay:.15s}.st .d3{transition-delay:.3s}.st .d4{transition-delay:.45s}
+.st .read{font:700 36px 'Poppins',Arial,sans-serif;fill:var(--or)}
+.st .float{animation:flt 7s ease-in-out infinite}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.st .float{animation:none}}
 
 /* UI */
 #ui{position:absolute;inset:0;pointer-events:none}
@@ -223,87 +217,52 @@ tr.tot td{font-weight:600;background:rgba(253,101,22,.12)}
   </section>
 
   <!-- 8 -->
-  <section class="slide" data-word="NÚMEROS" data-sec="Proposta" data-notes="A coluna Hoje sai do diagnóstico, com os números do próprio cliente. Não chutar valores por ele. Se a diferença de custo não for a favor, mostrar o ganho em prazo e retrabalho.">
-    <p class="eyebrow r">Cenário para o seu provedor</p>
-    <h2 class="h2 r">Hoje × com a Link Telecom</h2>
-    <div class="row">
-      <div class="r" style="width:1100px">
+  <section class="slide" data-st="painel" data-word="PROPOSTA" data-sec="Proposta" data-notes="Preencher antes da segunda reunião, com base no diagnóstico. A linha Hoje você gasta sai dos números do próprio cliente (salário, encargos, veículo, combustível, ferramentas, EPI). Não chutar valores por ele. Apagar as linhas de serviços que não entram.">
+    <div class="left">
+      <p class="eyebrow r">Proposta para <span class="w">[Nome do provedor]</span></p>
+      <h2 class="h2 r">Investimento mensal</h2>
+      <div class="r">
         <table>
-          <tr><th style="width:40%">Indicador</th><th>Hoje</th><th class="or">Com a Link Telecom</th></tr>
-          <tr><td>Custo mensal do campo</td><td>[R$ __]</td><td class="ph">[R$ __]</td></tr>
-          <tr><td>Fila de instalação</td><td>[__ O.S.]</td><td class="ph">[__ O.S.]</td></tr>
-          <tr><td>Prazo de instalação</td><td>[__ dias]</td><td class="ph">[__ dias]</td></tr>
-          <tr><td>Retrabalho</td><td>[__%]</td><td class="ph">[meta __%]</td></tr>
-          <tr><td>Madrugada</td><td>[como é hoje]</td><td class="ph">[NOC / plantão]</td></tr>
+          <tr><th style="width:44%">Serviço</th><th>Volume</th><th style="text-align:right">Mensal</th></tr>
+          <tr><td>Instalação de fibra</td><td class="ph">[__ O.S./mês]</td><td class="ph" style="text-align:right">[R$ __]</td></tr>
+          <tr><td>Manutenção</td><td class="ph">[__ O.S./mês]</td><td class="ph" style="text-align:right">[R$ __]</td></tr>
+          <tr><td>NOC / monitoramento</td><td class="ph">[__ equipamentos]</td><td class="ph" style="text-align:right">[R$ __]</td></tr>
+          <tr><td>Técnicos de rede</td><td class="ph">[__ h/mês]</td><td class="ph" style="text-align:right">[R$ __]</td></tr>
+          <tr class="tot"><td>Total mensal</td><td></td><td class="ph" style="text-align:right">[R$ __]</td></tr>
         </table>
       </div>
-      <div class="card orc r" style="flex:1">
-        <p class="eyebrow" style="margin:0">Diferença estimada</p>
-        <p class="big" style="font-size:84px">[R$ __]</p>
-        <p class="p">por mês, sem contar o tempo parado entre uma O.S. e outra.</p>
+      <div class="grid2 r" style="margin-top:28px">
+        <div class="card" style="padding:22px 28px;gap:8px"><p class="s">Hoje você gasta</p><p class="num" style="color:var(--tx)">[R$ __]/mês</p></div>
+        <div class="card orc" style="padding:22px 28px;gap:8px"><p class="s" style="color:var(--ink)">Diferença estimada</p><p class="num" style="color:var(--ink)">[R$ __]/mês</p></div>
       </div>
     </div>
   </section>
 
   <!-- 9 -->
-  <section class="slide" data-word="PROPOSTA" data-sec="Proposta" data-notes="Preencher antes da segunda reunião, com base no diagnóstico. Apagar as linhas de serviços que não entram nesta proposta.">
-    <p class="eyebrow r">Proposta</p>
-    <h2 class="h2 r">Proposta para <span class="ph">[Nome do provedor]</span></h2>
-    <div class="r">
-      <table>
-        <tr><th style="width:22%">Serviço</th><th style="width:32%">Escopo</th><th>Volume</th><th>Prazo</th><th style="text-align:right">Mensal</th></tr>
-        <tr><td>Instalação de fibra</td><td>Residencial e empresarial, com foto e potência</td><td class="ph">[__ O.S./mês]</td><td class="ph">[__]</td><td class="ph" style="text-align:right">[R$ __]</td></tr>
-        <tr><td>Manutenção</td><td>Reparos, fusão, organização de CTO</td><td class="ph">[__ O.S./mês]</td><td class="ph">[__]</td><td class="ph" style="text-align:right">[R$ __]</td></tr>
-        <tr><td>NOC</td><td>Monitoramento de links e equipamentos</td><td class="ph">[__ equipam.]</td><td class="ph">[__]</td><td class="ph" style="text-align:right">[R$ __]</td></tr>
-        <tr><td>Técnicos de rede</td><td>Configuração, ativação e ajustes</td><td class="ph">[__ h/mês]</td><td class="ph">[__]</td><td class="ph" style="text-align:right">[R$ __]</td></tr>
-        <tr class="tot"><td>Total mensal</td><td></td><td></td><td></td><td class="ph" style="text-align:right">[R$ __]</td></tr>
-      </table>
+  <section class="slide" data-st="contrato" data-word="CONTRATO" data-sec="Proposta" data-notes="Só prometer prazos que a equipe consegue cumprir com folga. Ter por escrito o que acontece quando o prazo não é cumprido passa muita confiança. Preencher cobrança, vigência e início antes da reunião.">
+    <div class="left">
+      <p class="eyebrow r">Compromissos</p>
+      <h2 class="h2 r">Prazos e condições</h2>
+      <div class="r">
+        <table>
+          <tr><th style="width:52%">Situação</th><th>Prazo</th></tr>
+          <tr><td>Instalação nova</td><td class="ph">[__ horas úteis]</td></tr>
+          <tr><td>Reparo de cliente sem sinal</td><td class="ph">[__ horas]</td></tr>
+          <tr><td>Incidente de rede (NOC)</td><td class="ph">[resposta em __ min]</td></tr>
+          <tr><td>Relatório da O.S.</td><td class="ph">[__ h após o serviço]</td></tr>
+          <tr><td>Se o prazo não for cumprido</td><td class="ph">[ex.: desconto na fatura]</td></tr>
+        </table>
+      </div>
+      <div class="grid3 r" style="margin-top:28px">
+        <div class="card" style="padding:22px 26px;gap:6px"><p class="s">Cobrança</p><p class="p ph">[por O.S. / pacote]</p></div>
+        <div class="card" style="padding:22px 26px;gap:6px"><p class="s">Vigência</p><p class="p ph">[__ meses]</p></div>
+        <div class="card" style="padding:22px 26px;gap:6px"><p class="s">Início</p><p class="p ph">[__ dias após assinar]</p></div>
+      </div>
     </div>
   </section>
 
   <!-- 10 -->
-  <section class="slide" data-word="PRAZO" data-sec="Proposta" data-notes="Só prometer prazos que a equipe consegue cumprir com folga. Ter um compromisso por escrito para quando o prazo não for cumprido passa muita confiança.">
-    <p class="eyebrow r">Compromissos</p>
-    <h2 class="h2 r">Prazos que entram no contrato</h2>
-    <div class="r" style="width:1300px">
-      <table>
-        <tr><th style="width:55%">Situação</th><th>Prazo</th></tr>
-        <tr><td>Instalação nova</td><td class="ph">[__ horas úteis após a abertura]</td></tr>
-        <tr><td>Reparo de cliente sem sinal</td><td class="ph">[__ horas]</td></tr>
-        <tr><td>Incidente de rede detectado pelo NOC</td><td class="ph">[resposta em __ minutos]</td></tr>
-        <tr><td>Envio do relatório da O.S.</td><td class="ph">[__ horas após o serviço]</td></tr>
-        <tr><td>Resumo de indicadores</td><td class="ph">[semanal / mensal]</td></tr>
-      </table>
-    </div>
-    <p class="p r" style="margin-top:32px">Prazo não cumprido: <span class="ph">[o que acontece, ex.: desconto na fatura do mês]</span></p>
-  </section>
-
-  <!-- 11 -->
-  <section class="slide" data-word="CONTRATO" data-sec="Proposta" data-notes="Preencher o modelo de cobrança, a vigência e o responsável pelo atendimento antes da reunião de proposta.">
-    <p class="eyebrow r">Como funciona a contratação</p>
-    <h2 class="h2 r">Simples de começar, claro de acompanhar</h2>
-    <div class="grid2">
-      <div class="card r"><h3 class="h3">Cobrança</h3><p class="p"><span class="ph">[Por O.S. / pacote mensal / misto]</span>. Você paga pela demanda, não pela ociosidade.</p></div>
-      <div class="card r"><h3 class="h3">Início</h3><p class="p">Primeiras O.S. em <span class="ph">[__ dias]</span> após a assinatura. Volume inicial: <span class="ph">[__ O.S./mês]</span>.</p></div>
-      <div class="card r"><h3 class="h3">Contrato</h3><p class="p">Responsabilidades e risco trabalhista definidos em contrato. Vigência: <span class="ph">[__ meses]</span>.</p></div>
-      <div class="card r"><h3 class="h3">Comunicação</h3><p class="p">Canal direto pelo WhatsApp para abrir O.S. e acompanhar. Responsável: <span class="ph">[nome]</span>.</p></div>
-    </div>
-  </section>
-
-  <!-- 12 -->
-  <section class="slide" data-word="30 DIAS" data-sec="Proposta" data-notes="Reforçar que a ideia não é entrar só para desentupir a fila e ir embora. Ajustar as etapas ao que foi combinado com cada cliente.">
-    <p class="eyebrow r">Começo da parceria</p>
-    <h2 class="h2 r">Os primeiros 30 dias</h2>
-    <div class="tl">
-      <div class="r"><p class="num">Semana 1</p><h3 class="h3">Alinhamento</h3><p class="s">Padrão de acabamento, formato das fotos e acesso aos seus sistemas.</p></div>
-      <div class="r"><p class="num">Semana 2</p><h3 class="h3">Primeiras O.S.</h3><p class="s">Serviços em campo, cada um com foto, potência e checklist.</p></div>
-      <div class="r"><p class="num">Semanas 3–4</p><h3 class="h3">Ajustes</h3><p class="s">Revisão de prazo e volume, e uma conversa sobre o que funcionou.</p></div>
-      <div class="r"><p class="num">Depois</p><h3 class="h3">Longo prazo</h3><p class="s">Acompanhar o dia a dia e ajudar o provedor a crescer com uma base de qualidade.</p></div>
-    </div>
-  </section>
-
-  <!-- 13 -->
-  <section class="slide" data-st="casa" data-word="SINAL" data-sec="Próximos passos" data-notes="Fechar pedindo uma decisão clara e combinando a data do retorno. Se não for um bom encaixe agora, dizer isso com franqueza e deixar a porta aberta.">
+  <section class="slide" data-st="casa" data-word="SINAL" data-sec="Próximos passos" data-notes="Fechar pedindo uma decisão clara e combinando a data do retorno. Nos primeiros 30 dias: semana 1 alinhamento (padrão, fotos, acesso aos sistemas), semana 2 primeiras O.S., semanas 3 e 4 ajustes de prazo e volume. Se não for um bom encaixe agora, dizer com franqueza.">
     <div class="left">
       <p class="eyebrow r">Próximos passos</p>
       <h2 class="h2 r">Como seguimos a partir daqui</h2>
@@ -311,8 +270,9 @@ tr.tot td{font-weight:600;background:rgba(253,101,22,.12)}
         <div class="step r" style="grid-template-columns:72px 1fr"><p class="num">1</p><p class="p w">Você revisa a proposta com calma.</p></div>
         <div class="step r" style="grid-template-columns:72px 1fr"><p class="num">2</p><p class="p w">Ajustamos escopo e volume, se precisar.</p></div>
         <div class="step r" style="grid-template-columns:72px 1fr"><p class="num">3</p><p class="p w">Assinatura e início em <span class="ph">[data]</span>.</p></div>
+        <div class="step r" style="grid-template-columns:72px 1fr"><p class="num">4</p><p class="p w">Primeiros 30 dias: alinhamento, primeiras O.S. com relatório e revisão.</p></div>
       </div>
-      <div class="r" style="margin-top:48px">
+      <div class="r" style="margin-top:40px">
         <p class="p w">WhatsApp (34) 9932-6257 · contato@linktelecom.tec.br</p>
         <p class="p">linktelecom.tec.br · Uberaba, MG</p>
       </div>
@@ -352,6 +312,8 @@ function slidePts(k,st){
   else if(st==='poste'){p=[[0,930],[1200,890],[1250,330],[1530,430],[1700,720],[1920,930]];a=3;}
   else if(st==='cto'){p=[[0,930],[1220,905],[1540,520],[1770,720],[1920,930]];a=2;}
   else if(st==='onu'){p=[[0,930],[1250,905],[1540,610],[1770,790],[1920,930]];a=2;}
+  else if(st==='painel'){p=[[0,930],[1250,905],[1540,560],[1770,780],[1920,930]];a=2;}
+  else if(st==='contrato'){p=[[0,930],[1250,905],[1540,600],[1770,790],[1920,930]];a=2;}
   else if(st==='casa'){p=[[0,930],[1240,905],[1520,650]];a=2;}
   else{var d=k%2?34:-34;p=[[0,930],[760,930+d],[1500,930-d],[1920,930]];a=2;}
   return {p:p.map(function(q){return [q[0]+k*W,q[1]];}),a:a};
@@ -377,56 +339,128 @@ var tmp=document.createElementNS(NS,'path');world.appendChild(tmp);
 var anchorL=anchorIdx.map(function(idx){tmp.setAttribute('d',M+segs.slice(0,idx).join(''));return idx===0?0:tmp.getTotalLength();});
 world.removeChild(tmp);
 
-/* ---------- estações ---------- */
+/* ---------- estações 3D (isométricas) ---------- */
 function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
 function txt(parent,x,y,cls,t,anchor){var e=el('text',{x:x,y:y,'class':cls,'text-anchor':anchor||'middle'},parent);e.textContent=t;return e;}
-var stEls=[];
+var DEF=world.querySelector('defs');
+function grad(id,c1,c2,hor){var g=el('linearGradient',hor?{id:id,x1:0,y1:0,x2:1,y2:0}:{id:id,x1:0,y1:0,x2:0,y2:1},DEF);el('stop',{offset:0,'stop-color':c1},g);el('stop',{offset:1,'stop-color':c2},g);}
+grad('gT','#5E5651','#3F3936');grad('gL','#302B29','#211E1C');grad('gR','#211E1C','#151312');
+grad('gLid','#6A615B','#4A433F');grad('gScr','#2C1B11','#0F0B09');grad('gAnt','#625A55','#1D1A19',1);
+grad('gPT','#F6F1EC','#DCD5CF');grad('gPL','#CFC7C0','#B8B0A9');grad('gPR','#AEA69F','#978F89');
+grad('gRoof','#5A3320','#331D12');grad('gRoofR','#3A2214','#22140C');grad('gSeal','#FB8501','#FA4600');
+var fb=el('filter',{id:'blur16',x:'-60%',y:'-60%',width:'220%',height:'220%'},DEF);el('feGaussianBlur',{stdDeviation:16},fb);
+var fb2=el('filter',{id:'blur8',x:'-60%',y:'-60%',width:'220%',height:'220%'},DEF);el('feGaussianBlur',{stdDeviation:8},fb2);
+
+function P(o,x,y,z){return [o.ox+(x-y)*0.866,o.oy+(x+y)*0.5-z];}
+function pstr(a){return a.map(function(p){return f(p[0])+','+f(p[1]);}).join(' ');}
+function poly(g,a,attrs){attrs=attrs||{};attrs.points=pstr(a);return el('polygon',attrs,g);}
+function cuboid(g,o,x,y,z,w,d,h,fl){fl=fl||['url(#gT)','url(#gL)','url(#gR)'];
+  var r=poly(g,[P(o,x+w,y,z),P(o,x+w,y+d,z),P(o,x+w,y+d,z+h),P(o,x+w,y,z+h)],{fill:fl[2],'class':'fc'});
+  var l=poly(g,[P(o,x,y+d,z),P(o,x+w,y+d,z),P(o,x+w,y+d,z+h),P(o,x,y+d,z+h)],{fill:fl[1],'class':'fc'});
+  var t=poly(g,[P(o,x,y,z+h),P(o,x+w,y,z+h),P(o,x+w,y+d,z+h),P(o,x,y+d,z+h)],{fill:fl[0],'class':'fc'});
+  return {t:t,l:l,r:r};}
+/* quadrilátero na face da frente (+y) de uma caixa */
+function fquad(g,o,y,u0,u1,v0,v1,attrs){return poly(g,[P(o,u0,y,v0),P(o,u1,y,v0),P(o,u1,y,v1),P(o,u0,y,v1)],attrs);}
+function shadow(g,o,cx,cy,r){var c=P(o,cx,cy,0);el('ellipse',{cx:f(c[0]),cy:f(c[1]),rx:r,ry:f(r*.4),fill:'#000',opacity:.55,filter:'url(#blur16)'},g);}
+function originFor(a,tx,ty,tz){var p=P({ox:0,oy:0},tx,ty,tz);return {ox:a[0]-p[0],oy:a[1]-p[1]};}
+function clamp(v){return v<0?0:v>1?1:v;}
+function stag(p,i,n){return clamp((p-i*(0.6/n))/0.4);}
+function mix(a,b,t){var A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16),r=[16,8,0].map(function(s){var x=(A>>s)&255,y=(B>>s)&255;return Math.round(x+(y-x)*t);});return 'rgb('+r.join(',')+')';}
+var OFF='#3A3634',ON='#FD6516';
+
+var stEls=[],stUpd=[];
 slides.forEach(function(s,k){
-  var st=k===0?'olt':s.dataset.st;if(!st){stEls[k]=null;return;}
-  var g=el('g',{'class':'st'},stG),x0=k*W;stEls[k]=g;
+  var st=k===0?'olt':s.dataset.st;if(!st){stEls[k]=null;stUpd[k]=null;return;}
+  var g=el('g',{'class':'st'},stG),x0=k*W,A,o,fl,up=null;stEls[k]=g;
   if(st==='olt'){
-    var X=x0+1560,Y=560;
-    el('rect',{x:X-120,y:Y-170,width:240,height:340,rx:18,'class':'box'},g);
-    for(var r=0;r<5;r++){el('line',{x1:X-90,y1:Y-120+r*58,x2:X+40,y2:Y-120+r*58,'class':'ln'},g);
-      el('circle',{cx:X+70,cy:Y-120+r*58,r:7,'class':'led d'+(1+r%4)},g);}
-    txt(g,X,Y+220,'lbl','CENTRAL · OLT');
+    A=[x0+1560,560];o=originFor(A,90,130,170);
+    shadow(g,o,90,65,170);fl=el('g',{'class':'float'},g);
+    cuboid(fl,o,0,0,0,180,130,340);
+    var leds=[];
+    for(var r=0;r<5;r++){var v=340-62-r*58;
+      fquad(fl,o,130,16,124,v,v+18,{fill:'#0F0D0C'});
+      for(var q=0;q<4;q++)fquad(fl,o,130,22+q*26,38+q*26,v+4,v+14,{fill:'#2A2624'});
+      var c=P(o,150,130,v+9);leds.push(el('circle',{cx:f(c[0]),cy:f(c[1]),r:6,fill:OFF},fl));}
+    for(var r=0;r<6;r++){var a1=P(o,180,20,60+r*40),a2=P(o,180,110,60+r*40);el('line',{x1:f(a1[0]),y1:f(a1[1]),x2:f(a2[0]),y2:f(a2[1]),stroke:'#2E2927','stroke-width':4},fl);}
+    txt(g,A[0]+20,840,'lbl','CENTRAL · OLT');
+    up=function(p){leds.forEach(function(l,i){l.setAttribute('fill',mix(OFF,ON,stag(p,i,5)));});};
   }else if(st==='poste'){
-    var X=x0+1530,Y=430,img=el('image',{href:'/img/tecnico.webp',x:X-398,y:Y-225,width:570,height:760,preserveAspectRatio:'xMidYMid meet'},g);
-    el('rect',{x:X-26,y:Y-30,width:52,height:60,rx:8,'class':'box'},g);
-    txt(g,X+150,Y-60,'lbl','POSTE','start');
+    A=[x0+1530,430];
+    el('ellipse',{cx:A[0]-60,cy:965,rx:220,ry:40,fill:'#000',opacity:.5,filter:'url(#blur16)'},g);
+    el('image',{href:'/img/tecnico.webp',x:A[0]-398,y:A[1]-225,width:570,height:760,preserveAspectRatio:'xMidYMid meet'},g);
+    o=originFor(A,25,30,30);cuboid(g,o,0,0,0,50,30,60);
+    txt(g,A[0]+150,A[1]-60,'lbl','POSTE','start');
   }else if(st==='cto'){
-    var X=x0+1540,Y=520;
-    el('rect',{x:X-110,y:Y-75,width:220,height:150,rx:22,'class':'box'},g);
-    for(var r=0;r<4;r++)el('circle',{cx:X-60+r*40,cy:Y+40,r:8,'class':'led d'+(1+r)},g);
-    [[X-80,Y+75,X-170,Y+330],[X-25,Y+75,X-40,Y+340],[X+30,Y+75,X+90,Y+330],[X+85,Y+75,X+230,Y+250]].forEach(function(q,i){
-      el('path',{d:'M'+q[0]+' '+q[1]+' Q'+(q[0]+q[2])/2+' '+(q[1]+40)+' '+q[2]+' '+q[3],'class':'drop d'+(i+1)},g);});
-    txt(g,X,Y-110,'lbl','CTO');
+    A=[x0+1540,520];o=originFor(A,105,120,55);
+    var drops=[],ends=[[-130,300],[-30,330],[70,310],[210,240]],starts=[P(o,40,120,0),P(o,105,120,0),P(o,175,120,0),P(o,210,60,0)];
+    starts.forEach(function(s0,i){var e=[s0[0]+ends[i][0],s0[1]+ends[i][1]],d='M'+f(s0[0])+' '+f(s0[1])+' C'+f(s0[0])+' '+f(s0[1]+120)+' '+f(e[0])+' '+f(e[1]-140)+' '+f(e[0])+' '+f(e[1]);
+      el('path',{d:d,fill:'none',stroke:'#26221F','stroke-width':10,'stroke-linecap':'round'},g);
+      var lp=el('path',{d:d,fill:'none',stroke:ON,'stroke-width':4,'stroke-linecap':'round'},g);var len=lp.getTotalLength();
+      lp.setAttribute('stroke-dasharray',len);lp.setAttribute('stroke-dashoffset',len);drops.push([lp,len]);});
+    shadow(g,o,105,60,150);fl=el('g',{'class':'float'},g);
+    cuboid(fl,o,0,0,0,210,120,110);
+    cuboid(fl,o,-8,-8,110,226,136,18,['url(#gLid)','url(#gL)','url(#gR)']);
+    var c1=P(o,30,128,128),c2=P(o,196,128,128);el('line',{x1:f(c1[0]),y1:f(c1[1]),x2:f(c2[0]),y2:f(c2[1]),stroke:'rgba(255,255,255,.18)','stroke-width':2},fl);
+    var leds=[];for(var i=0;i<4;i++){var c=P(o,48+i*38,120,28);leds.push(el('circle',{cx:f(c[0]),cy:f(c[1]),r:6,fill:OFF},fl));}
+    txt(g,A[0]+10,265,'lbl','CTO');
+    up=function(p){leds.forEach(function(l,i){l.setAttribute('fill',mix(OFF,ON,stag(p,i,4)));});
+      drops.forEach(function(dr,i){dr[0].setAttribute('stroke-dashoffset',f(dr[1]*(1-stag(p,i,4))));});};
   }else if(st==='onu'){
-    var X=x0+1540,Y=610;
-    el('rect',{x:X-150,y:Y-70,width:300,height:140,rx:28,'class':'box'},g);
-    el('line',{x1:X-110,y1:Y-70,x2:X-130,y2:Y-200,'class':'ln'},g);el('line',{x1:X+110,y1:Y-70,x2:X+130,y2:Y-200,'class':'ln'},g);
-    for(var r=0;r<5;r++)el('circle',{cx:X-80+r*40,cy:Y+38,r:7,'class':'led d'+(1+r%4)},g);
-    txt(g,X,Y-240,'lbl','ONU · CLIENTE');
-    txt(g,X+175,Y+12,'read','[−__ dBm]','start');
+    A=[x0+1540,610];o=originFor(A,150,190,27);
+    shadow(g,o,150,95,220);fl=el('g',{'class':'float'},g);
+    [[40,20],[260,20]].forEach(function(b){var c=P(o,b[0],b[1],54);el('rect',{x:f(c[0]-8),y:f(c[1]-175),width:16,height:180,rx:8,fill:'url(#gAnt)'},fl);});
+    cuboid(fl,o,0,0,0,300,190,54);
+    var e1=P(o,0,190,54),e2=P(o,300,190,54);el('line',{x1:f(e1[0]),y1:f(e1[1]),x2:f(e2[0]),y2:f(e2[1]),stroke:'rgba(255,255,255,.22)','stroke-width':2},fl);
+    var leds=[];for(var i=0;i<5;i++){var c=P(o,70+i*40,190,27);leds.push(el('circle',{cx:f(c[0]),cy:f(c[1]),r:6,fill:OFF},fl));}
+    var rd=txt(g,A[0]-230,735,'read','[−__ dBm]');rd.setAttribute('opacity',0);
+    txt(g,A[0]+40,205,'lbl','ONU · CLIENTE');
+    up=function(p){leds.forEach(function(l,i){l.setAttribute('fill',mix(OFF,ON,stag(p,i,5)));});rd.setAttribute('opacity',f(clamp((p-.5)*2)));};
+  }else if(st==='painel'){
+    A=[x0+1540,560];o=originFor(A,0,26,180);
+    shadow(g,o,180,20,230);fl=el('g',{'class':'float'},g);
+    cuboid(fl,o,110,-40,0,140,100,12);cuboid(fl,o,160,-6,12,40,34,50);
+    cuboid(fl,o,0,0,60,360,26,240);
+    fquad(fl,o,26,14,346,74,286,{fill:'url(#gScr)'});
+    var bars=[],hs=[70,105,90,140,175];
+    for(var i=0;i<5;i++)bars.push(fquad(fl,o,26,44+i*60,80+i*60,92,93,{fill:ON,opacity:.9}));
+    var gl=P(o,14,26,286),gr=P(o,346,26,286);el('line',{x1:f(gl[0]),y1:f(gl[1]),x2:f(gr[0]),y2:f(gr[1]),stroke:'rgba(255,255,255,.12)','stroke-width':2},fl);
+    txt(g,A[0]+190,400,'lbl','INDICADORES');
+    up=function(p){bars.forEach(function(b,i){var hgt=1+hs[i]*(1-Math.pow(1-stag(p,i,5),3));b.setAttribute('points',pstr([P(o,44+i*60,26,92),P(o,80+i*60,26,92),P(o,80+i*60,26,92+hgt),P(o,44+i*60,26,92+hgt)]));});};
+  }else if(st==='contrato'){
+    A=[x0+1540,600];o=originFor(A,250,284,22);
+    shadow(g,o,125,150,230);fl=el('g',{'class':'float'},g);
+    for(var i=0;i<3;i++)cuboid(fl,o,i*10,-i*8,i*8,230,300,6,['url(#gPT)','url(#gPL)','url(#gPR)']);
+    for(var j=0;j<6;j++){var a1=P(o,50,24+j*38,22),a2=P(o,j===5?150:220,24+j*38,22);el('line',{x1:f(a1[0]),y1:f(a1[1]),x2:f(a2[0]),y2:f(a2[1]),stroke:'#B3AAA2','stroke-width':4,'stroke-linecap':'round'},fl);}
+    var sc=P(o,190,250,22),seal=el('g',{transform:'translate('+f(sc[0])+' '+f(sc[1])+') scale(0)'},fl);
+    el('circle',{r:60,fill:'url(#gSeal)'},seal);el('circle',{r:46,fill:'none',stroke:'rgba(30,28,27,.35)','stroke-width':3},seal);
+    el('path',{d:'M-22 2 L-6 18 L24 -14',fill:'none',stroke:'#1E1C1B','stroke-width':9,'stroke-linecap':'round','stroke-linejoin':'round'},seal);
+    txt(g,A[0]+40,300,'lbl','CONTRATO');
+    up=function(p){var t=clamp((p-.25)/.5),s=t===0?0:1+2.2*Math.pow(t-1,3)+1.2*Math.pow(t-1,2);seal.setAttribute('transform','translate('+f(sc[0])+' '+f(sc[1])+') scale('+f(s)+')');};
   }else if(st==='casa'){
-    var X=x0+1520,Y=650;
-    el('path',{d:'M'+(X-200)+' '+(Y-40)+' L'+X+' '+(Y-230)+' L'+(X+200)+' '+(Y-40),'class':'ln','stroke-width':6},g);
-    el('rect',{x:X-160,y:Y-40,width:320,height:250,rx:10,'class':'box'},g);
-    el('rect',{x:X-110,y:Y+10,width:90,height:80,rx:6,'class':'win'},g);
-    el('rect',{x:X+20,y:Y+10,width:90,height:80,rx:6,'class':'win d2'},g);
-    el('rect',{x:X-35,y:Y+120,width:70,height:90,rx:6,'class':'win d3'},g);
-    txt(g,X,Y+270,'lbl','CLIENTE CONECTADO');
+    A=[x0+1520,650];o=originFor(A,130,200,105);
+    shadow(g,o,130,100,240);fl=el('g',{'class':'float'},g);
+    cuboid(fl,o,0,0,0,260,200,170);
+    poly(fl,[P(o,260,0,170),P(o,260,200,170),P(o,260,100,290)],{fill:'url(#gR)','class':'fc'});
+    poly(fl,[P(o,-12,212,165),P(o,272,212,165),P(o,272,100,292),P(o,-12,100,292)],{fill:'url(#gRoof)','class':'fc'});
+    var wins=[],glows=[];
+    [[28,100,62,142],[160,232,62,142]].forEach(function(w){glows.push(fquad(fl,o,200,w[0]-10,w[1]+10,w[2]-10,w[3]+10,{fill:'#FFB27F',opacity:0,filter:'url(#blur8)'}));wins.push(fquad(fl,o,200,w[0],w[1],w[2],w[3],{fill:'#2A2624'}));});
+    var dq=[P(o,260,60,0),P(o,260,120,0),P(o,260,120,115),P(o,260,60,115)];
+    glows.push(poly(fl,dq,{fill:'#FFB27F',opacity:0,filter:'url(#blur8)'}));wins.push(poly(fl,dq,{fill:'#2A2624'}));
+    txt(g,A[0]+90,885,'lbl','CLIENTE CONECTADO');
+    up=function(p){wins.forEach(function(w,i){var t=stag(p,i,3);w.setAttribute('fill',mix('#2A2624','#FFB27F',t));glows[i].setAttribute('opacity',f(t*.9));});};
   }
+  stUpd[k]=up;
 });
 
 /* ---------- partículas ---------- */
 var parts=[];if(!RM)for(var i=0;i<5;i++)parts.push(el('circle',{r:4,fill:'#FFD9BF'},partsG));
 
 /* ---------- animação principal ---------- */
-var cur=0,cam=0,L=0,tw=null;
+var cur=0,cam=0,L=0,tw=null,arrT=null;
 function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
 function draw(now){
   if(tw){var t=Math.min(1,(now-tw.t0)/tw.d),e=ease(t);cam=tw.c0+(tw.c1-tw.c0)*e;L=tw.l0+(tw.l1-tw.l0)*e;if(t>=1){tw=null;arrive();}}
+  if(arrT!==null&&stUpd[cur]){var pp=RM?1:Math.min(1,(now-arrT)/1600);stUpd[cur](pp);if(pp>=1)arrT=null;}
   world.style.transform='translateX('+f(cam)+'px)';
   flit.style.strokeDasharray=f(L)+' '+TOTAL;fglow.style.strokeDasharray=f(L)+' '+TOTAL;
   var tl=Math.min(L,360);ftail.style.strokeDasharray=f(tl)+' '+TOTAL;ftail.style.strokeDashoffset=f(-(L-tl));
@@ -439,7 +473,7 @@ function draw(now){
   }
   requestAnimationFrame(draw);
 }
-function arrive(){stEls.forEach(function(g,k){if(g)g.classList.toggle('on',k===cur);});}
+function arrive(){stEls.forEach(function(g,k){if(g)g.classList.toggle('on',k===cur);});arrT=performance.now();}
 
 /* ---------- palavra gigante ---------- */
 function setWord(t){
@@ -474,7 +508,7 @@ function go(n,instant){
   var prev=cur;cur=n;
   if(!instant&&prev!==n)hide(slides[prev]);
   slides[n].classList.add('active');reveal(slides[n]);
-  stEls.forEach(function(g){if(g)g.classList.remove('on');});
+  stEls.forEach(function(g){if(g)g.classList.remove('on');});arrT=null;stUpd.forEach(function(u,k){if(u&&k!==n)u(0);});
   var dist=Math.abs(n-prev);
   tw={t0:performance.now(),d:instant||RM?1:Math.min(2600,1300+dist*250),c0:cam,c1:-n*W,l0:L,l1:anchorL[n]};
   setWord(slides[n].dataset.word||'');
