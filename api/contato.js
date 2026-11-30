@@ -58,6 +58,6 @@ module.exports = async (req, res) => {
     res.status(200).json({ ok: true });
   } catch (e) {
     console.error('Falha ao enviar e-mail do formulário:', e && e.message);
-    res.status(502).json({ ok: false, error: 'send_failed' });
+    res.status(502).json({ ok: false, error: 'send_failed', code: (e && (e.code || e.responseCode)) || null });
   }
 };
