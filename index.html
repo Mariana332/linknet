@@ -362,13 +362,13 @@ function status(kind,html){S.className='fstat '+kind;S.innerHTML=html;S.scrollIn
 F.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(F),nome=(d.get('n')||'').trim();
 var body={_subject:'Novo contato pelo site — '+nome,_template:'table',_captcha:'false',Nome:d.get('n'),Telefone:d.get('t'),Provedor:d.get('p'),Cidade:d.get('c'),'O.S. por mês':d.get('os'),'Maior gargalo':d.get('g'),Mensagem:d.get('m')};
 B.disabled=true;B.textContent='Enviando...';status('wait','Enviando seus dados...');
-var done=false,ac=('AbortController' in window)?new AbortController():null;
-function fin(ok){if(done)return;done=true;clearTimeout(to);if(ac)ac.abort();B.disabled=false;B.textContent='Quero agendar o diagnóstico';
+var done=false,slow=setTimeout(function(){if(!done)status('wait','Só mais um instante, finalizando o envio...')},6000);
+function fin(ok){if(done==='ok')return;if(done&&!ok)return;done=ok?'ok':'err';clearTimeout(to);clearTimeout(slow);B.disabled=false;B.textContent='Quero agendar o diagnóstico';
 if(ok){F.reset();var wa='https://wa.me/'+WA+'?text='+encodeURIComponent('Olá, sou '+nome+' e acabei de enviar o formulário do site da Link Telecom.');
 status('ok','<b>Pronto! Seus dados foram enviados.</b> A gente retorna em breve para marcar a reunião de diagnóstico.<span class="fwa-t">Quer adiantar a conversa? <a class="fwa" target="_blank" rel="noopener noreferrer" href="'+wa.replace(/"/g,'&quot;')+'">Chamar no WhatsApp</a></span>')}
 else status('err','<b>Não conseguimos enviar agora.</b> Confira sua conexão e toque em “Quero agendar o diagnóstico” de novo. Seus dados continuam preenchidos.')}
-var to=setTimeout(function(){fin(false)},15000);
-fetch('https://formsubmit.co/ajax/'+EM,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),signal:ac?ac.signal:undefined})
+var to=setTimeout(function(){fin(false)},25000);
+fetch('https://formsubmit.co/ajax/'+EM,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
 .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0})})
 .then(function(){fin(true)},function(){fin(false)})});
 })();
