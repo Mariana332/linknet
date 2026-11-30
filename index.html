@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.calix.com; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.calix.com; font-src 'self'; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Link Telecom — Operação técnica para provedores</title>
@@ -326,14 +326,15 @@ footer{background:#171514;border-top:1px solid rgba(249,249,249,.08)}
 
 <section id="contato"><div class="glow" aria-hidden="true" style="background:radial-gradient(600px 420px at 100% 100%,rgba(253,101,22,.3),transparent 65%)"></div><div class="ghost" aria-hidden="true" style="left:-2vw;top:40px">CONTATO</div><div class="wrap contact">
 <div><div class="eyebrow rv">Contato</div><h2 class="mix rv"><span class="l">Fale com a</span><span class="h o">Link Telecom.</span></h2>
-<div class="info rv"><div><b>WhatsApp</b><a href="https://wa.me/553499326257" target="_blank" rel="noopener noreferrer">(34) 9932-6257</a></div><div><b>E-mail</b>linktelecom.contato@gmail.com</div><div><b>Endereço</b>Uberaba, MG</div></div></div>
+<div class="info rv"><div><b>WhatsApp</b><a href="https://wa.me/553499326257" target="_blank" rel="noopener noreferrer">(34) 9932-6257</a></div><div><b>E-mail</b><a href="mailto:contato@linktelecom.tec.br">contato@linktelecom.tec.br</a></div><div><b>Endereço</b>Uberaba, MG</div></div></div>
 <form class="rv" id="f">
 <div class="row"><label>Nome<input name="n" required maxlength="80" autocomplete="name"></label><label>Telefone ou WhatsApp<input name="t" type="tel" required minlength="8" maxlength="20" pattern="[0-9\(\)+\s\-]{8,20}" title="Digite apenas números, com DDD" autocomplete="tel" inputmode="tel" placeholder="(34) 90000-0000"></label></div>
 <div class="row"><label>Provedor<input name="p" maxlength="80"></label><label>Cidade<input name="c" maxlength="60"></label></div>
 <div class="row"><label>Quantas O.S. por mês, em média?<input name="os" inputmode="numeric" maxlength="7" pattern="[0-9.]{0,7}" title="Digite só números" placeholder="Ex.: 120"></label><label>Qual o maior gargalo hoje?<select name="g"><option value="">Selecione</option><option>Fila de instalação</option><option>Retrabalho</option><option>Madrugada</option><option>Custo de equipe</option></select></label></div>
 <label>Mensagem<textarea name="m" maxlength="600"></textarea></label>
 <button class="btn p" type="submit">Quero agendar o diagnóstico</button>
-<p class="micro">A gente retorna pelo WhatsApp para marcar a reunião. Seus dados são usados só para esse contato. Veja a <a href="privacidade.html" style="text-decoration:underline">Política de Privacidade</a>.</p>
+<p class="micro" id="fs" role="status" aria-live="polite"></p>
+<p class="micro">A gente retorna pelo WhatsApp ou e-mail para marcar a reunião. Seus dados são usados só para esse contato. Veja a <a href="privacidade.html" style="text-decoration:underline">Política de Privacidade</a>.</p>
 </form></div></section>
 </main>
 
@@ -344,12 +345,13 @@ footer{background:#171514;border-top:1px solid rgba(249,249,249,.08)}
 
 <script>
 (function(){
-var WA="553499326257"; // WhatsApp da Link Telecom (55 + DDD + número)
+var EM="contato@linktelecom.tec.br"; // e-mail que recebe os formulários
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
 document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
 
 if(matchMedia('(hover:hover)').matches){document.querySelectorAll('.card').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+x*10+'deg) rotateX('+-y*10+'deg) translateZ(8px)'});c.addEventListener('mouseleave',function(){c.style.transform=''})})}
-document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(e.target);var t='Olá, vim pelo site da Link Telecom e gostaria de agendar uma reunião de diagnóstico.\nNome: '+d.get('n')+'\nTelefone: '+d.get('t')+'\nProvedor: '+d.get('p')+'\nCidade: '+d.get('c')+'\nO.S. por mês: '+d.get('os')+'\nMaior gargalo: '+d.get('g')+'\nMensagem: '+d.get('m');window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank','noopener,noreferrer')});
+var F=document.getElementById('f'),S=document.getElementById('fs'),B=F.querySelector('button');
+F.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(F);var body={_subject:'Novo contato pelo site — '+(d.get('n')||''),_template:'table',_captcha:'false',Nome:d.get('n'),Telefone:d.get('t'),Provedor:d.get('p'),Cidade:d.get('c'),'O.S. por mês':d.get('os'),'Maior gargalo':d.get('g'),Mensagem:d.get('m')};B.disabled=true;S.style.color='';S.textContent='Enviando...';fetch('https://formsubmit.co/ajax/'+EM,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0})}).then(function(){F.reset();S.style.color='#2e9e5b';S.textContent='Recebemos seu contato! Em breve a gente retorna.'}).catch(function(){S.style.color='#d9534f';S.textContent='Não foi possível enviar agora. Tente de novo ou escreva para '+EM+'.'}).then(function(){B.disabled=false})});
 })();
 </script>
 </body>
