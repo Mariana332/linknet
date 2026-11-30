@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Link Telecom — Apresentação</title>
+<style>
+@font-face{font-family:'Poppins';font-weight:600;font-display:swap;src:url(/fonts/poppins-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:700;font-display:swap;src:url(/fonts/poppins-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:800;font-display:swap;src:url(/fonts/poppins-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:400;font-display:swap;src:url(/fonts/montserrat-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:500;font-display:swap;src:url(/fonts/montserrat-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:600;font-display:swap;src:url(/fonts/montserrat-latin-600-normal.woff2) format('woff2')}
+
+:root{--or:#FD6516;--or2:#FB8501;--ink:#1E1C1B;--ink2:#171514;--card:#262322;--line:#3A3634;--mut:#B9B4B0;--tx:#F9F9F9}
+html,body{margin:0;height:100%;background:#0E0D0C;overflow:hidden;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%);overflow:hidden;
+  background:radial-gradient(1300px 900px at 78% 45%,#2B1F17 0%,#1E1C1B 48%,#141211 100%);
+  font-family:'Montserrat',Arial,sans-serif;color:var(--tx);user-select:none;cursor:pointer}
+#word{position:absolute;right:48px;bottom:0;height:300px;overflow:hidden;white-space:nowrap;
+  font:800 270px/1.08 'Poppins',Arial,sans-serif;letter-spacing:-6px;color:rgba(253,101,22,.05);-webkit-text-stroke:2px rgba(253,101,22,.28)}
+#word span{display:inline-block;will-change:transform}
+#world{position:absolute;left:0;top:0;height:1080px;will-change:transform;overflow:visible}
+#grain{position:absolute;inset:0;background:url(/img/grain.png);opacity:.07;mix-blend-mode:overlay;pointer-events:none}
+#vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
+
+.slide{position:absolute;inset:0;padding:120px 128px 0;box-sizing:border-box;display:none}
+.slide.active{display:block}
+.slide .r{will-change:transform,opacity,filter}
+
+.eyebrow{font:600 24px/1.2 'Poppins',Arial,sans-serif;letter-spacing:5px;text-transform:uppercase;color:var(--or);margin:0 0 20px}
+.h1{font:800 92px/1.05 'Poppins',Arial,sans-serif;letter-spacing:-2px;margin:0}
+.h2{font:700 64px/1.08 'Poppins',Arial,sans-serif;letter-spacing:-1px;margin:0 0 48px}
+.h3{font:600 32px/1.2 'Poppins',Arial,sans-serif;margin:0}
+.p{font:400 28px/1.45 'Montserrat',Arial,sans-serif;color:var(--mut);margin:0}
+.s{font:500 24px/1.4 'Montserrat',Arial,sans-serif;color:var(--mut);margin:0}
+.num{font:700 40px/1 'Poppins',Arial,sans-serif;color:var(--or);margin:0}
+.big{font:800 104px/1 'Poppins',Arial,sans-serif;color:var(--or);letter-spacing:-3px;margin:0}
+.ph{color:var(--or)}
+.w{color:var(--tx)}
+.or{color:var(--or)}
+.left{width:1060px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.card{background:rgba(38,35,34,.82);border:1px solid var(--line);border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box}
+.card.top{border-top:4px solid var(--or)}
+.card.orc{background:linear-gradient(135deg,var(--or2),#FA4600);border:0;color:var(--ink)}
+.card.orc .p,.card.orc .eyebrow,.card.orc .big{color:var(--ink)}
+table{border-collapse:collapse;width:100%;font:500 26px/1.35 'Montserrat',Arial,sans-serif}
+th{font:600 22px/1.3 'Poppins',Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--mut);text-align:left;padding:14px 18px;border-bottom:2px solid var(--or)}
+td{padding:16px 18px;border-bottom:1px solid var(--line);color:var(--tx)}
+td.ph,th.or{color:var(--or)}
+tr.tot td{font-weight:600;background:rgba(253,101,22,.12)}
+.row{display:flex;gap:28px;align-items:flex-start}
+.steps{display:flex;flex-direction:column;gap:14px}
+.step{display:grid;grid-template-columns:72px 260px 1fr;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.tl>div{border-top:4px solid var(--or);padding-top:28px;display:flex;flex-direction:column;gap:14px}
+.hint{position:absolute;left:128px;bottom:200px;font:500 24px/1 'Montserrat',Arial,sans-serif;color:var(--mut)}
+.kbd{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:0 6px;color:var(--tx)}
+
+/* SVG world */
+.fib-base{fill:none;stroke:#34302E;stroke-width:6;stroke-linecap:round}
+.fib-glow{fill:none;stroke:rgba(253,101,22,.22);stroke-width:18;stroke-linecap:round}
+.fib-lit{fill:none;stroke:var(--or);stroke-width:5;stroke-linecap:round}
+.fib-tail{fill:none;stroke:#FFD9BF;stroke-width:4;stroke-linecap:round}
+.st .box{fill:#211E1D;stroke:#3A3634;stroke-width:3;transition:stroke .8s}
+.st .led{fill:#3A3634;transition:fill .5s}
+.st .ln{fill:none;stroke:#3A3634;stroke-width:3;transition:stroke .8s}
+.st .drop{fill:none;stroke:var(--or);stroke-width:4;stroke-linecap:round;stroke-dasharray:520;stroke-dashoffset:520;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)}
+.st .lbl{font:600 22px 'Poppins',Arial,sans-serif;letter-spacing:5px;fill:#8C8682;transition:fill .8s}
+.st .read{font:700 34px 'Poppins',Arial,sans-serif;fill:#5F5A57;transition:fill .8s}
+.st .win{fill:#2A2624;transition:fill 1s}
+.st.on .box,.st.on .ln{stroke:var(--or)}
+.st.on .led{fill:var(--or)}
+.st.on .drop{stroke-dashoffset:0}
+.st.on .lbl{fill:var(--tx)}
+.st.on .read{fill:var(--or)}
+.st.on .win{fill:#FFB27F}
+.st .d2{transition-delay:.15s}.st .d3{transition-delay:.3s}.st .d4{transition-delay:.45s}
+
+/* UI */
+#ui{position:absolute;inset:0;pointer-events:none}
+#bar{position:absolute;left:0;top:0;height:4px;width:0;background:linear-gradient(90deg,var(--or2),#FA4600);transition:width .9s cubic-bezier(.65,0,.35,1)}
+#logo{position:absolute;left:128px;top:40px;width:150px;height:65px;object-fit:contain;opacity:.95;transition:opacity .6s}
+#count{position:absolute;right:128px;top:56px;font:600 22px/1 'Poppins',Arial,sans-serif;letter-spacing:4px;color:var(--mut);text-transform:uppercase}
+#count b{color:var(--tx);font-weight:600}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:rgba(14,13,12,.96);color:#EDE9E6;border-top:2px solid #FD6516;
+  font:500 18px/1.5 'Montserrat',Arial,sans-serif;padding:18px 24px;box-sizing:border-box;display:none;z-index:5;cursor:auto}
+#notes.show{display:block}
+#help{position:fixed;right:14px;bottom:12px;font:500 13px/1 'Montserrat',Arial,sans-serif;color:#6E6864;z-index:4;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage" aria-live="polite">
+  <div id="word" aria-hidden="true"></div>
+  <svg id="world" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="halo"><stop offset="0" stop-color="#FFB27F" stop-opacity=".85"/><stop offset=".35" stop-color="#FD6516" stop-opacity=".35"/><stop offset="1" stop-color="#FD6516" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path id="fbase" class="fib-base"/>
+    <path id="fglow" class="fib-glow"/>
+    <path id="flit" class="fib-lit"/>
+    <path id="ftail" class="fib-tail"/>
+    <g id="stations"></g>
+    <g id="parts"></g>
+    <g id="pulse">
+      <circle r="90" fill="url(#halo)"/>
+      <circle id="ring" r="22" fill="none" stroke="#FD6516" stroke-width="3" opacity=".7"/>
+      <circle r="11" fill="#FFF1E6"/>
+    </g>
+  </svg>
+
+  <!-- 1 -->
+  <section class="slide" data-st="olt" data-word="LINK" data-sec="Abertura" data-notes="Abertura. Agradecer o tempo e lembrar o que a pessoa escreveu no formulário. Combinar a duração: uns 40 minutos, metade para entender a operação e metade para a proposta.">
+    <img class="r" src="/img/logo-negativo.png" alt="Link Telecom" style="width:300px;height:131px;object-fit:contain;display:block;margin-bottom:150px">
+    <div class="left">
+      <p class="eyebrow r">Reunião de diagnóstico e proposta</p>
+      <h1 class="h1 r">Diagnóstico e proposta para <span class="ph">[Nome do provedor]</span></h1>
+      <p class="p r" style="margin-top:32px">[Cidade] · [Data da reunião]</p>
+    </div>
+    <p class="hint r">Use <span class="kbd">→</span> ou clique para avançar</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide" data-word="ROTEIRO" data-sec="Abertura" data-notes="Mostrar o roteiro e deixar claro que a primeira metade é para ouvir. Se o cliente quiser ir direto para preço, combinar de chegar lá depois de entender a operação.">
+    <p class="eyebrow r">Como vai ser esta conversa</p>
+    <h2 class="h2 r">Primeiro a gente entende.<br>Depois a gente propõe.</h2>
+    <div class="grid4">
+      <div class="card top r"><p class="num">01</p><h3 class="h3">O que você nos contou</h3><p class="s">Confirmar o que entendemos pelo formulário.</p></div>
+      <div class="card top r"><p class="num">02</p><h3 class="h3">Sua operação em detalhe</h3><p class="s">Volume, equipe, rede, prazos e retrabalho.</p></div>
+      <div class="card top r"><p class="num">03</p><h3 class="h3">Como seria com a gente</h3><p class="s">Equipe, rotina e o que você recebe de cada O.S.</p></div>
+      <div class="card top r"><p class="num">04</p><h3 class="h3">Proposta</h3><p class="s">Números, escopo, prazos e próximos passos.</p></div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide" data-word="OUVIR" data-sec="Diagnóstico" data-notes="Preencher antes da reunião com as respostas do formulário. Abrir perguntando: Entendi certo? Faz o cliente corrigir ou detalhar logo no começo.">
+    <p class="eyebrow r">Diagnóstico</p>
+    <h2 class="h2 r">O que você nos contou</h2>
+    <div class="row">
+      <div class="r" style="width:960px">
+        <table>
+          <tr><th style="width:42%">No formulário</th><th>Resposta</th></tr>
+          <tr><td>Provedor e cidade</td><td class="ph">[__]</td></tr>
+          <tr><td>O.S. por mês</td><td class="ph">[__]</td></tr>
+          <tr><td>Maior gargalo</td><td class="ph">[__]</td></tr>
+          <tr><td>Mensagem</td><td class="ph">[resumo do que a pessoa escreveu]</td></tr>
+        </table>
+      </div>
+      <div class="card r" style="flex:1">
+        <p class="eyebrow" style="margin:0">O que entendemos</p>
+        <p class="p w">[Em uma frase: o problema principal do provedor e o impacto dele no dia a dia.]</p>
+        <p class="s" style="border-top:1px solid var(--line);padding-top:16px">Para confirmar hoje: <span class="ph">[hipótese a validar]</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide" data-word="CAMPO" data-sec="Diagnóstico" data-notes="Fazer as perguntas e anotar as respostas. Esses números alimentam a comparação e o escopo da proposta. Se o cliente não souber, anotar a estimativa dele.">
+    <p class="eyebrow r">Diagnóstico · para preencher juntos</p>
+    <h2 class="h2 r">Sua operação em detalhe</h2>
+    <div class="grid3">
+      <div class="card r"><h3 class="h3">Volume</h3><p class="s">Quantas O.S. por mês? Quantos clientes na base?</p><p class="p ph">[preencher]</p></div>
+      <div class="card r"><h3 class="h3">Equipe</h3><p class="s">Quantos técnicos próprios? Já usa terceirizados?</p><p class="p ph">[preencher]</p></div>
+      <div class="card r"><h3 class="h3">Maior gargalo</h3><p class="s">Fila, retrabalho, madrugada ou custo de equipe?</p><p class="p ph">[preencher]</p></div>
+      <div class="card r"><h3 class="h3">Rede</h3><p class="s">Como é o monitoramento? Quem atende de madrugada?</p><p class="p ph">[preencher]</p></div>
+      <div class="card r"><h3 class="h3">Qualidade</h3><p class="s">Quanto volta em retrabalho? Qual o prazo de instalação?</p><p class="p ph">[preencher]</p></div>
+      <div class="card r"><h3 class="h3">Crescimento</h3><p class="s">Tem campanha ou expansão prevista?</p><p class="p ph">[preencher]</p></div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide" data-st="poste" data-word="EQUIPE" data-sec="Como seria com a gente" data-notes="Preencher com os números reais da equipe. É o que o cliente não vê no site: quantas pessoas e quais equipamentos vão estar disponíveis para ele.">
+    <div class="left">
+      <p class="eyebrow r">Quem vai atender você</p>
+      <h2 class="h2 r">Nossa estrutura</h2>
+      <div class="grid2">
+        <div class="card r"><p class="big">[__]</p><p class="p">técnicos de campo</p></div>
+        <div class="card r"><p class="big">[__]</p><p class="p">técnicos de rede e NOC</p></div>
+        <div class="card r"><p class="big">[__]</p><p class="p">veículos equipados</p></div>
+        <div class="card r"><p class="big">5</p><p class="p">anos de mercado</p></div>
+      </div>
+      <p class="s r" style="margin-top:28px"><span class="or">Equipamentos:</span> [máquina de fusão, OTDR, power meter…] &nbsp;·&nbsp; <span class="or">Cidades:</span> [Uberaba e …]</p>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide" data-st="cto" data-word="FLUXO" data-sec="Como seria com a gente" data-notes="Ajustar o canal e os prazos ao que cada cliente usa. Perguntar qual sistema de O.S. o provedor usa para encaixar o relatório no formato dele.">
+    <div class="left">
+      <p class="eyebrow r">Como funciona no dia a dia</p>
+      <h2 class="h2 r">Da abertura da O.S. ao relatório na sua mão</h2>
+      <div class="steps">
+        <div class="step r"><p class="num">1</p><h3 class="h3">Abertura</h3><p class="s">Você abre a O.S. pelo <span class="ph">[WhatsApp / seu sistema]</span>.</p></div>
+        <div class="step r"><p class="num">2</p><h3 class="h3">Agenda</h3><p class="s">Confirmamos o horário em até <span class="ph">[__ h]</span>.</p></div>
+        <div class="step r"><p class="num">3</p><h3 class="h3">Execução</h3><p class="s">O técnico faz o serviço e registra fotos e medições.</p></div>
+        <div class="step r"><p class="num">4</p><h3 class="h3">Relatório</h3><p class="s">Você recebe o relatório em até <span class="ph">[__ h]</span>.</p></div>
+        <div class="step r"><p class="num">5</p><h3 class="h3">Fechamento</h3><p class="s">Resumo <span class="ph">[semanal / mensal]</span> com volume, prazos e retrabalho.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide" data-st="onu" data-word="PROVA" data-sec="Como seria com a gente" data-notes="Mostrar um relatório real (sem dados do assinante) depois deste slide, se possível. Algo concreto é o que mais convence quem já teve experiência ruim com terceirização.">
+    <div class="left">
+      <p class="eyebrow r">Exemplo de entrega</p>
+      <h2 class="h2 r">O que chega para você depois de cada O.S.</h2>
+      <div class="card r" style="width:900px">
+        <h3 class="h3">O.S. <span class="ph">[nº]</span> · Instalação residencial</h3>
+        <table>
+          <tr><td>Assinante</td><td class="ph">[código no seu sistema]</td></tr>
+          <tr><td>Data e horário</td><td class="ph">[__/__ · __h__]</td></tr>
+          <tr><td>Técnico</td><td class="ph">[nome]</td></tr>
+          <tr><td>Porta na CTO</td><td class="ph">[CTO __ · porta __]</td></tr>
+          <tr><td>Fotos</td><td>CTO e ONU, anexadas</td></tr>
+          <tr><td>Checklist</td><td class="ph">[__ de __ itens]</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide" data-word="NÚMEROS" data-sec="Proposta" data-notes="A coluna Hoje sai do diagnóstico, com os números do próprio cliente. Não chutar valores por ele. Se a diferença de custo não for a favor, mostrar o ganho em prazo e retrabalho.">
+    <p class="eyebrow r">Cenário para o seu provedor</p>
+    <h2 class="h2 r">Hoje × com a Link Telecom</h2>
+    <div class="row">
+      <div class="r" style="width:1100px">
+        <table>
+          <tr><th style="width:40%">Indicador</th><th>Hoje</th><th class="or">Com a Link Telecom</th></tr>
+          <tr><td>Custo mensal do campo</td><td>[R$ __]</td><td class="ph">[R$ __]</td></tr>
+          <tr><td>Fila de instalação</td><td>[__ O.S.]</td><td class="ph">[__ O.S.]</td></tr>
+          <tr><td>Prazo de instalação</td><td>[__ dias]</td><td class="ph">[__ dias]</td></tr>
+          <tr><td>Retrabalho</td><td>[__%]</td><td class="ph">[meta __%]</td></tr>
+          <tr><td>Madrugada</td><td>[como é hoje]</td><td class="ph">[NOC / plantão]</td></tr>
+        </table>
+      </div>
+      <div class="card orc r" style="flex:1">
+        <p class="eyebrow" style="margin:0">Diferença estimada</p>
+        <p class="big" style="font-size:84px">[R$ __]</p>
+        <p class="p">por mês, sem contar o tempo parado entre uma O.S. e outra.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide" data-word="PROPOSTA" data-sec="Proposta" data-notes="Preencher antes da segunda reunião, com base no diagnóstico. Apagar as linhas de serviços que não entram nesta proposta.">
+    <p class="eyebrow r">Proposta</p>
+    <h2 class="h2 r">Proposta para <span class="ph">[Nome do provedor]</span></h2>
+    <div class="r">
+      <table>
+        <tr><th style="width:22%">Serviço</th><th style="width:32%">Escopo</th><th>Volume</th><th>Prazo</th><th style="text-align:right">Mensal</th></tr>
+        <tr><td>Instalação de fibra</td><td>Residencial e empresarial, com foto e potência</td><td class="ph">[__ O.S./mês]</td><td class="ph">[__]</td><td class="ph" style="text-align:right">[R$ __]</td></tr>
+        <tr><td>Manutenção</td><td>Reparos, fusão, organização de CTO</td><td class="ph">[__ O.S./mês]</td><td class="ph">[__]</td><td class="ph" style="text-align:right">[R$ __]</td></tr>
+        <tr><td>NOC</td><td>Monitoramento de links e equipamentos</td><td class="ph">[__ equipam.]</td><td class="ph">[__]</td><td class="ph" style="text-align:right">[R$ __]</td></tr>
+        <tr><td>Técnicos de rede</td><td>Configuração, ativação e ajustes</td><td class="ph">[__ h/mês]</td><td class="ph">[__]</td><td class="ph" style="text-align:right">[R$ __]</td></tr>
+        <tr class="tot"><td>Total mensal</td><td></td><td></td><td></td><td class="ph" style="text-align:right">[R$ __]</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide" data-word="PRAZO" data-sec="Proposta" data-notes="Só prometer prazos que a equipe consegue cumprir com folga. Ter um compromisso por escrito para quando o prazo não for cumprido passa muita confiança.">
+    <p class="eyebrow r">Compromissos</p>
+    <h2 class="h2 r">Prazos que entram no contrato</h2>
+    <div class="r" style="width:1300px">
+      <table>
+        <tr><th style="width:55%">Situação</th><th>Prazo</th></tr>
+        <tr><td>Instalação nova</td><td class="ph">[__ horas úteis após a abertura]</td></tr>
+        <tr><td>Reparo de cliente sem sinal</td><td class="ph">[__ horas]</td></tr>
+        <tr><td>Incidente de rede detectado pelo NOC</td><td class="ph">[resposta em __ minutos]</td></tr>
+        <tr><td>Envio do relatório da O.S.</td><td class="ph">[__ horas após o serviço]</td></tr>
+        <tr><td>Resumo de indicadores</td><td class="ph">[semanal / mensal]</td></tr>
+      </table>
+    </div>
+    <p class="p r" style="margin-top:32px">Prazo não cumprido: <span class="ph">[o que acontece, ex.: desconto na fatura do mês]</span></p>
+  </section>
+
+  <!-- 11 -->
+  <section class="slide" data-word="CONTRATO" data-sec="Proposta" data-notes="Preencher o modelo de cobrança, a vigência e o responsável pelo atendimento antes da reunião de proposta.">
+    <p class="eyebrow r">Como funciona a contratação</p>
+    <h2 class="h2 r">Simples de começar, claro de acompanhar</h2>
+    <div class="grid2">
+      <div class="card r"><h3 class="h3">Cobrança</h3><p class="p"><span class="ph">[Por O.S. / pacote mensal / misto]</span>. Você paga pela demanda, não pela ociosidade.</p></div>
+      <div class="card r"><h3 class="h3">Início</h3><p class="p">Primeiras O.S. em <span class="ph">[__ dias]</span> após a assinatura. Volume inicial: <span class="ph">[__ O.S./mês]</span>.</p></div>
+      <div class="card r"><h3 class="h3">Contrato</h3><p class="p">Responsabilidades e risco trabalhista definidos em contrato. Vigência: <span class="ph">[__ meses]</span>.</p></div>
+      <div class="card r"><h3 class="h3">Comunicação</h3><p class="p">Canal direto pelo WhatsApp para abrir O.S. e acompanhar. Responsável: <span class="ph">[nome]</span>.</p></div>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section class="slide" data-word="30 DIAS" data-sec="Proposta" data-notes="Reforçar que a ideia não é entrar só para desentupir a fila e ir embora. Ajustar as etapas ao que foi combinado com cada cliente.">
+    <p class="eyebrow r">Começo da parceria</p>
+    <h2 class="h2 r">Os primeiros 30 dias</h2>
+    <div class="tl">
+      <div class="r"><p class="num">Semana 1</p><h3 class="h3">Alinhamento</h3><p class="s">Padrão de acabamento, formato das fotos e acesso aos seus sistemas.</p></div>
+      <div class="r"><p class="num">Semana 2</p><h3 class="h3">Primeiras O.S.</h3><p class="s">Serviços em campo, cada um com foto, potência e checklist.</p></div>
+      <div class="r"><p class="num">Semanas 3–4</p><h3 class="h3">Ajustes</h3><p class="s">Revisão de prazo e volume, e uma conversa sobre o que funcionou.</p></div>
+      <div class="r"><p class="num">Depois</p><h3 class="h3">Longo prazo</h3><p class="s">Acompanhar o dia a dia e ajudar o provedor a crescer com uma base de qualidade.</p></div>
+    </div>
+  </section>
+
+  <!-- 13 -->
+  <section class="slide" data-st="casa" data-word="SINAL" data-sec="Próximos passos" data-notes="Fechar pedindo uma decisão clara e combinando a data do retorno. Se não for um bom encaixe agora, dizer isso com franqueza e deixar a porta aberta.">
+    <div class="left">
+      <p class="eyebrow r">Próximos passos</p>
+      <h2 class="h2 r">Como seguimos a partir daqui</h2>
+      <div class="steps">
+        <div class="step r" style="grid-template-columns:72px 1fr"><p class="num">1</p><p class="p w">Você revisa a proposta com calma.</p></div>
+        <div class="step r" style="grid-template-columns:72px 1fr"><p class="num">2</p><p class="p w">Ajustamos escopo e volume, se precisar.</p></div>
+        <div class="step r" style="grid-template-columns:72px 1fr"><p class="num">3</p><p class="p w">Assinatura e início em <span class="ph">[data]</span>.</p></div>
+      </div>
+      <div class="r" style="margin-top:48px">
+        <p class="p w">WhatsApp (34) 9932-6257 · contato@linktelecom.tec.br</p>
+        <p class="p">linktelecom.tec.br · Uberaba, MG</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="ui">
+    <div id="bar"></div>
+    <img id="logo" src="/img/logo-negativo.png" alt="">
+    <div id="count"></div>
+  </div>
+  <div id="vignette"></div>
+  <div id="grain"></div>
+</div>
+<div id="notes"></div>
+<div id="help">← → navegar · F tela cheia · N anotações</div>
+
+<script>
+(function(){
+'use strict';
+var W=1920,H=1080,NS='http://www.w3.org/2000/svg';
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var stage=document.getElementById('stage'),world=document.getElementById('world');
+var slides=[].slice.call(document.querySelectorAll('.slide')),N=slides.length;
+var fbase=document.getElementById('fbase'),fglow=document.getElementById('fglow'),flit=document.getElementById('flit'),ftail=document.getElementById('ftail');
+var pulse=document.getElementById('pulse'),ring=document.getElementById('ring'),partsG=document.getElementById('parts'),stG=document.getElementById('stations');
+var wordEl=document.getElementById('word'),bar=document.getElementById('bar'),count=document.getElementById('count'),logo=document.getElementById('logo'),notes=document.getElementById('notes');
+
+/* ---------- escala do palco ---------- */
+function fit(){var s=Math.min(innerWidth/W,innerHeight/H);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+addEventListener('resize',fit);fit();
+
+/* ---------- caminho da fibra ---------- */
+function slidePts(k,st){
+  var p,a;
+  if(k===0){p=[[1560,560],[1780,760],[1920,930]];a=0;}
+  else if(st==='poste'){p=[[0,930],[1200,890],[1250,330],[1530,430],[1700,720],[1920,930]];a=3;}
+  else if(st==='cto'){p=[[0,930],[1220,905],[1540,520],[1770,720],[1920,930]];a=2;}
+  else if(st==='onu'){p=[[0,930],[1250,905],[1540,610],[1770,790],[1920,930]];a=2;}
+  else if(st==='casa'){p=[[0,930],[1240,905],[1520,650]];a=2;}
+  else{var d=k%2?34:-34;p=[[0,930],[760,930+d],[1500,930-d],[1920,930]];a=2;}
+  return {p:p.map(function(q){return [q[0]+k*W,q[1]];}),a:a};
+}
+var pts=[],anchorIdx=[];
+slides.forEach(function(s,k){
+  var r=slidePts(k,s.dataset.st),skip=k===0?0:1,base=pts.length;
+  for(var i=skip;i<r.p.length;i++)pts.push(r.p[i]);
+  anchorIdx[k]=base+(r.a-skip);
+});
+function f(n){return Math.round(n*10)/10;}
+var segs=[];
+for(var i=0;i<pts.length-1;i++){
+  var p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+  var c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];
+  segs.push('C'+f(c1[0])+' '+f(c1[1])+' '+f(c2[0])+' '+f(c2[1])+' '+f(p2[0])+' '+f(p2[1]));
+}
+var M='M'+pts[0][0]+' '+pts[0][1],D=M+segs.join('');
+world.setAttribute('width',N*W);world.setAttribute('viewBox','0 0 '+N*W+' '+H);
+[fbase,fglow,flit,ftail].forEach(function(e){e.setAttribute('d',D);});
+var TOTAL=fbase.getTotalLength();
+var tmp=document.createElementNS(NS,'path');world.appendChild(tmp);
+var anchorL=anchorIdx.map(function(idx){tmp.setAttribute('d',M+segs.slice(0,idx).join(''));return idx===0?0:tmp.getTotalLength();});
+world.removeChild(tmp);
+
+/* ---------- estações ---------- */
+function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function txt(parent,x,y,cls,t,anchor){var e=el('text',{x:x,y:y,'class':cls,'text-anchor':anchor||'middle'},parent);e.textContent=t;return e;}
+var stEls=[];
+slides.forEach(function(s,k){
+  var st=k===0?'olt':s.dataset.st;if(!st){stEls[k]=null;return;}
+  var g=el('g',{'class':'st'},stG),x0=k*W;stEls[k]=g;
+  if(st==='olt'){
+    var X=x0+1560,Y=560;
+    el('rect',{x:X-120,y:Y-170,width:240,height:340,rx:18,'class':'box'},g);
+    for(var r=0;r<5;r++){el('line',{x1:X-90,y1:Y-120+r*58,x2:X+40,y2:Y-120+r*58,'class':'ln'},g);
+      el('circle',{cx:X+70,cy:Y-120+r*58,r:7,'class':'led d'+(1+r%4)},g);}
+    txt(g,X,Y+220,'lbl','CENTRAL · OLT');
+  }else if(st==='poste'){
+    var X=x0+1530,Y=430,img=el('image',{href:'/img/tecnico.webp',x:X-398,y:Y-225,width:570,height:760,preserveAspectRatio:'xMidYMid meet'},g);
+    el('rect',{x:X-26,y:Y-30,width:52,height:60,rx:8,'class':'box'},g);
+    txt(g,X+150,Y-60,'lbl','POSTE','start');
+  }else if(st==='cto'){
+    var X=x0+1540,Y=520;
+    el('rect',{x:X-110,y:Y-75,width:220,height:150,rx:22,'class':'box'},g);
+    for(var r=0;r<4;r++)el('circle',{cx:X-60+r*40,cy:Y+40,r:8,'class':'led d'+(1+r)},g);
+    [[X-80,Y+75,X-170,Y+330],[X-25,Y+75,X-40,Y+340],[X+30,Y+75,X+90,Y+330],[X+85,Y+75,X+230,Y+250]].forEach(function(q,i){
+      el('path',{d:'M'+q[0]+' '+q[1]+' Q'+(q[0]+q[2])/2+' '+(q[1]+40)+' '+q[2]+' '+q[3],'class':'drop d'+(i+1)},g);});
+    txt(g,X,Y-110,'lbl','CTO');
+  }else if(st==='onu'){
+    var X=x0+1540,Y=610;
+    el('rect',{x:X-150,y:Y-70,width:300,height:140,rx:28,'class':'box'},g);
+    el('line',{x1:X-110,y1:Y-70,x2:X-130,y2:Y-200,'class':'ln'},g);el('line',{x1:X+110,y1:Y-70,x2:X+130,y2:Y-200,'class':'ln'},g);
+    for(var r=0;r<5;r++)el('circle',{cx:X-80+r*40,cy:Y+38,r:7,'class':'led d'+(1+r%4)},g);
+    txt(g,X,Y-240,'lbl','ONU · CLIENTE');
+    txt(g,X+175,Y+12,'read','[−__ dBm]','start');
+  }else if(st==='casa'){
+    var X=x0+1520,Y=650;
+    el('path',{d:'M'+(X-200)+' '+(Y-40)+' L'+X+' '+(Y-230)+' L'+(X+200)+' '+(Y-40),'class':'ln','stroke-width':6},g);
+    el('rect',{x:X-160,y:Y-40,width:320,height:250,rx:10,'class':'box'},g);
+    el('rect',{x:X-110,y:Y+10,width:90,height:80,rx:6,'class':'win'},g);
+    el('rect',{x:X+20,y:Y+10,width:90,height:80,rx:6,'class':'win d2'},g);
+    el('rect',{x:X-35,y:Y+120,width:70,height:90,rx:6,'class':'win d3'},g);
+    txt(g,X,Y+270,'lbl','CLIENTE CONECTADO');
+  }
+});
+
+/* ---------- partículas ---------- */
+var parts=[];if(!RM)for(var i=0;i<5;i++)parts.push(el('circle',{r:4,fill:'#FFD9BF'},partsG));
+
+/* ---------- animação principal ---------- */
+var cur=0,cam=0,L=0,tw=null;
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+function draw(now){
+  if(tw){var t=Math.min(1,(now-tw.t0)/tw.d),e=ease(t);cam=tw.c0+(tw.c1-tw.c0)*e;L=tw.l0+(tw.l1-tw.l0)*e;if(t>=1){tw=null;arrive();}}
+  world.style.transform='translateX('+f(cam)+'px)';
+  flit.style.strokeDasharray=f(L)+' '+TOTAL;fglow.style.strokeDasharray=f(L)+' '+TOTAL;
+  var tl=Math.min(L,360);ftail.style.strokeDasharray=f(tl)+' '+TOTAL;ftail.style.strokeDashoffset=f(-(L-tl));
+  var pt=fbase.getPointAtLength(L);pulse.setAttribute('transform','translate('+f(pt.x)+' '+f(pt.y)+')');
+  var br=1+.18*Math.sin(now/650);ring.setAttribute('r',f(22*br));
+  for(var i=0;i<parts.length;i++){
+    var span=Math.min(L,900);if(span<60){parts[i].setAttribute('opacity',0);continue;}
+    var ph=((now/1700)+i/parts.length)%1,pl=L-span+span*ph,q=fbase.getPointAtLength(pl);
+    parts[i].setAttribute('cx',f(q.x));parts[i].setAttribute('cy',f(q.y));parts[i].setAttribute('opacity',f(Math.sin(ph*Math.PI)*.9));
+  }
+  requestAnimationFrame(draw);
+}
+function arrive(){stEls.forEach(function(g,k){if(g)g.classList.toggle('on',k===cur);});}
+
+/* ---------- palavra gigante ---------- */
+function setWord(t){
+  var old=[].slice.call(wordEl.children);
+  old.forEach(function(s,i){s.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-110%)',opacity:0}],{duration:RM?1:450,delay:RM?0:i*25,easing:'cubic-bezier(.7,0,.84,0)',fill:'forwards'});});
+  setTimeout(function(){
+    wordEl.textContent='';
+    t.split('').forEach(function(c,i){var s=document.createElement('span');s.textContent=c===' '?' ':c;wordEl.appendChild(s);
+      s.animate([{transform:'translateY(110%)'},{transform:'translateY(0)'}],{duration:RM?1:900,delay:RM?0:i*45,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});});
+  },RM?0:old.length?420:0);
+}
+
+/* ---------- troca de slide ---------- */
+function reveal(s){
+  [].slice.call(s.querySelectorAll('.r')).forEach(function(e,i){
+    e.getAnimations().forEach(function(a){a.cancel();});
+    e.animate([{opacity:0,transform:'translateY(46px)',filter:'blur(14px)'},{opacity:1,transform:'translateY(0)',filter:'blur(0)'}],
+      {duration:RM?1:850,delay:RM?0:520+i*85,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});
+  });
+}
+function hide(s){
+  var items=[].slice.call(s.querySelectorAll('.r')),n=items.length;
+  if(!n||RM){s.classList.remove('active');return;}
+  items.forEach(function(e,i){
+    var a=e.animate([{opacity:1,transform:'translateY(0)',filter:'blur(0)'},{opacity:0,transform:'translateY(-30px)',filter:'blur(10px)'}],
+      {duration:380,delay:i*20,easing:'cubic-bezier(.7,0,.84,0)',fill:'forwards'});
+    if(i===n-1)a.onfinish=function(){if(slides.indexOf(s)!==cur)s.classList.remove('active');};
+  });
+}
+function go(n,instant){
+  n=Math.max(0,Math.min(N-1,n));if(n===cur&&!instant)return;
+  var prev=cur;cur=n;
+  if(!instant&&prev!==n)hide(slides[prev]);
+  slides[n].classList.add('active');reveal(slides[n]);
+  stEls.forEach(function(g){if(g)g.classList.remove('on');});
+  var dist=Math.abs(n-prev);
+  tw={t0:performance.now(),d:instant||RM?1:Math.min(2600,1300+dist*250),c0:cam,c1:-n*W,l0:L,l1:anchorL[n]};
+  setWord(slides[n].dataset.word||'');
+  bar.style.width=((n+1)/N*100)+'%';
+  count.innerHTML='<b>'+String(n+1).padStart(2,'0')+'</b> / '+String(N).padStart(2,'0')+' · '+(slides[n].dataset.sec||'');
+  logo.style.opacity=n===0?0:.95;
+  notes.textContent=slides[n].dataset.notes||'';
+  if(location.hash!=='#'+(n+1))history.replaceState(null,'','#'+(n+1));
+}
+
+/* ---------- controles ---------- */
+addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();go(cur+1);}
+  else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();go(cur-1);}
+  else if(k==='Home')go(0);else if(k==='End')go(N-1);
+  else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
+  else if(k==='n'||k==='N')notes.classList.toggle('show');
+});
+stage.addEventListener('click',function(e){var r=stage.getBoundingClientRect();go(e.clientX<r.left+r.width*.25?cur-1:cur+1);});
+var tx=null;
+stage.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+stage.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40){e.preventDefault();go(dx<0?cur+1:cur-1);}tx=null;});
+
+var start=parseInt((location.hash||'').slice(1),10);
+cur=0;cam=0;L=0;
+go(isNaN(start)?0:start-1,true);
+if(!isNaN(start)&&start>1){cam=-(start-1)*W;L=anchorL[start-1];}
+requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
